@@ -1,0 +1,36 @@
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-mark">WERCS</span>
+      <div>
+        <h1>{{ title() }}</h1>
+        <p class="brand-sub">Enterprise GCS Update Orchestration</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="meta-pill">Angular 21</span>
+      <span class="meta-pill">.NET 9 API</span>
+      <span class="meta-pill meta-warn">Human-Supervised Mode</span>
+    </div>
+  </header>
+
+  <div class="workspace-body">
+    <aside class="sidebar" aria-label="Primary Workflow Navigation">
+      <nav>
+        @for (item of navItems; track item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active-link"
+            class="nav-link"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

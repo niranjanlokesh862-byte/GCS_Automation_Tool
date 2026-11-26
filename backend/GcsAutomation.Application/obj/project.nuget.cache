@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "8iS7Jr1kaCw=",
+  "success": true,
+  "projectFilePath": "D:\\Projects\\GCS_Automation_Tool\\backend\\GcsAutomation.Application\\GcsAutomation.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Lokesh\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.15\\microsoft.extensions.dependencyinjection.abstractions.9.0.15.nupkg.sha512"
+  ],
+  "logs": []
+}

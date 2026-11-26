@@ -1,0 +1,149 @@
+﻿[2026-11-26 17:26:16] [INFO] === GCS Automation Tool Initialization Started ===
+[2026-11-26 17:26:16] [INFO] SolutionRoot: D:\Projects\GCS_Automation_Tool | DryRun: False
+[2026-11-26 17:26:17] [SUCCESS] Verified .NET 9 SDK: 9.0.313 [C:\Program Files\dotnet\sdk]
+[2026-11-26 17:26:17] [SUCCESS] Verified Node.js v24.18.0 and npm 11.16.0
+[2026-11-26 17:26:19] [WARN] Global Angular CLI major version is 22. Script will enforce '@angular/cli@21' via npx to guarantee Angular 21.
+[2026-11-26 17:26:19] [SUCCESS] Verified git version 2.54.0.windows.1
+[2026-11-26 17:26:19] [INFO] Directory exists (skipped): D:\Projects\GCS_Automation_Tool
+[2026-11-26 17:26:19] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend
+[2026-11-26 17:26:19] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend
+[2026-11-26 17:26:19] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\tests
+[2026-11-26 17:26:19] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\database
+[2026-11-26 17:26:19] [INFO] Directory exists (skipped): D:\Projects\GCS_Automation_Tool\docs
+[2026-11-26 17:26:19] [INFO] Running (Create .NET solution): dotnet new sln --name GCS-Automation-Tool --output D:\Projects\GCS_Automation_Tool
+[2026-11-26 17:26:20] [INFO] Running (Create backend project GcsAutomation.Domain): dotnet new classlib --name GcsAutomation.Domain --output D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain --framework net9.0
+[2026-11-26 17:26:22] [INFO] Running (Add GcsAutomation.Domain to solution): dotnet sln D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\GcsAutomation.Domain.csproj --solution-folder backend
+[2026-11-26 17:26:23] [INFO] Running (Create backend project GcsAutomation.Application): dotnet new classlib --name GcsAutomation.Application --output D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application --framework net9.0
+[2026-11-26 17:26:24] [INFO] Running (Add GcsAutomation.Application to solution): dotnet sln D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\GcsAutomation.Application.csproj --solution-folder backend
+[2026-11-26 17:26:25] [INFO] Running (Create backend project GcsAutomation.Infrastructure): dotnet new classlib --name GcsAutomation.Infrastructure --output D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure --framework net9.0
+[2026-11-26 17:26:26] [INFO] Running (Add GcsAutomation.Infrastructure to solution): dotnet sln D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\GcsAutomation.Infrastructure.csproj --solution-folder backend
+[2026-11-26 17:26:27] [INFO] Running (Create backend project GcsAutomation.WebApi): dotnet new webapi --name GcsAutomation.WebApi --output D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.WebApi --framework net9.0 --use-controllers
+[2026-11-26 17:27:16] [INFO] Running (Add GcsAutomation.WebApi to solution): dotnet sln D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.WebApi\GcsAutomation.WebApi.csproj --solution-folder backend
+[2026-11-26 17:27:17] [INFO] Running (Create backend project GcsAutomation.AutomationWorker): dotnet new worker --name GcsAutomation.AutomationWorker --output D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.AutomationWorker --framework net9.0
+[2026-11-26 17:27:51] [INFO] Running (Add GcsAutomation.AutomationWorker to solution): dotnet sln D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.AutomationWorker\GcsAutomation.AutomationWorker.csproj --solution-folder backend
+[2026-11-26 17:27:52] [INFO] Running (Create test project GcsAutomation.UnitTests): dotnet new xunit --name GcsAutomation.UnitTests --output D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.UnitTests --framework net9.0
+[2026-11-26 17:28:06] [INFO] Running (Add GcsAutomation.UnitTests to solution): dotnet sln D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.UnitTests\GcsAutomation.UnitTests.csproj --solution-folder tests
+[2026-11-26 17:28:06] [INFO] Running (Create test project GcsAutomation.IntegrationTests): dotnet new xunit --name GcsAutomation.IntegrationTests --output D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.IntegrationTests --framework net9.0
+[2026-11-26 17:28:08] [INFO] Running (Add GcsAutomation.IntegrationTests to solution): dotnet sln D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.IntegrationTests\GcsAutomation.IntegrationTests.csproj --solution-folder tests
+[2026-11-26 17:28:09] [INFO] Running (Create test project GcsAutomation.ArchitectureTests): dotnet new xunit --name GcsAutomation.ArchitectureTests --output D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.ArchitectureTests --framework net9.0
+[2026-11-26 17:28:10] [INFO] Running (Add GcsAutomation.ArchitectureTests to solution): dotnet sln D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.ArchitectureTests\GcsAutomation.ArchitectureTests.csproj --solution-folder tests
+[2026-11-26 17:28:11] [INFO] Running (Create test project GcsAutomation.AutomationTests): dotnet new xunit --name GcsAutomation.AutomationTests --output D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.AutomationTests --framework net9.0
+[2026-11-26 17:28:13] [INFO] Running (Add GcsAutomation.AutomationTests to solution): dotnet sln D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.AutomationTests\GcsAutomation.AutomationTests.csproj --solution-folder tests
+[2026-11-26 17:28:14] [INFO] Running (Add reference GcsAutomation.Domain.csproj -> GcsAutomation.Application.csproj): dotnet add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\GcsAutomation.Application.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\GcsAutomation.Domain.csproj
+[2026-11-26 17:28:14] [INFO] Running (Add reference GcsAutomation.Application.csproj -> GcsAutomation.Infrastructure.csproj): dotnet add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\GcsAutomation.Infrastructure.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\GcsAutomation.Application.csproj
+[2026-11-26 17:28:15] [INFO] Running (Add reference GcsAutomation.Domain.csproj -> GcsAutomation.Infrastructure.csproj): dotnet add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\GcsAutomation.Infrastructure.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\GcsAutomation.Domain.csproj
+[2026-11-26 17:28:16] [INFO] Running (Add reference GcsAutomation.Application.csproj -> GcsAutomation.WebApi.csproj): dotnet add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.WebApi\GcsAutomation.WebApi.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\GcsAutomation.Application.csproj
+[2026-11-26 17:28:17] [INFO] Running (Add reference GcsAutomation.Infrastructure.csproj -> GcsAutomation.WebApi.csproj): dotnet add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.WebApi\GcsAutomation.WebApi.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\GcsAutomation.Infrastructure.csproj
+[2026-11-26 17:28:18] [INFO] Running (Add reference GcsAutomation.Application.csproj -> GcsAutomation.AutomationWorker.csproj): dotnet add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.AutomationWorker\GcsAutomation.AutomationWorker.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\GcsAutomation.Application.csproj
+[2026-11-26 17:28:19] [INFO] Running (Add reference GcsAutomation.Infrastructure.csproj -> GcsAutomation.AutomationWorker.csproj): dotnet add D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.AutomationWorker\GcsAutomation.AutomationWorker.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\GcsAutomation.Infrastructure.csproj
+[2026-11-26 17:28:20] [INFO] Running (Add reference GcsAutomation.Domain.csproj -> GcsAutomation.UnitTests.csproj): dotnet add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.UnitTests\GcsAutomation.UnitTests.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\GcsAutomation.Domain.csproj
+[2026-11-26 17:28:20] [INFO] Running (Add reference GcsAutomation.Application.csproj -> GcsAutomation.UnitTests.csproj): dotnet add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.UnitTests\GcsAutomation.UnitTests.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\GcsAutomation.Application.csproj
+[2026-11-26 17:28:21] [INFO] Running (Add reference GcsAutomation.WebApi.csproj -> GcsAutomation.IntegrationTests.csproj): dotnet add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.IntegrationTests\GcsAutomation.IntegrationTests.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.WebApi\GcsAutomation.WebApi.csproj
+[2026-11-26 17:28:22] [INFO] Running (Add reference GcsAutomation.Infrastructure.csproj -> GcsAutomation.IntegrationTests.csproj): dotnet add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.IntegrationTests\GcsAutomation.IntegrationTests.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\GcsAutomation.Infrastructure.csproj
+[2026-11-26 17:28:23] [INFO] Running (Add reference GcsAutomation.Domain.csproj -> GcsAutomation.ArchitectureTests.csproj): dotnet add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.ArchitectureTests\GcsAutomation.ArchitectureTests.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\GcsAutomation.Domain.csproj
+[2026-11-26 17:28:24] [INFO] Running (Add reference GcsAutomation.Application.csproj -> GcsAutomation.ArchitectureTests.csproj): dotnet add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.ArchitectureTests\GcsAutomation.ArchitectureTests.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\GcsAutomation.Application.csproj
+[2026-11-26 17:28:25] [INFO] Running (Add reference GcsAutomation.Infrastructure.csproj -> GcsAutomation.ArchitectureTests.csproj): dotnet add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.ArchitectureTests\GcsAutomation.ArchitectureTests.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\GcsAutomation.Infrastructure.csproj
+[2026-11-26 17:28:25] [INFO] Running (Add reference GcsAutomation.WebApi.csproj -> GcsAutomation.ArchitectureTests.csproj): dotnet add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.ArchitectureTests\GcsAutomation.ArchitectureTests.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.WebApi\GcsAutomation.WebApi.csproj
+[2026-11-26 17:28:26] [INFO] Running (Add reference GcsAutomation.AutomationWorker.csproj -> GcsAutomation.ArchitectureTests.csproj): dotnet add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.ArchitectureTests\GcsAutomation.ArchitectureTests.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.AutomationWorker\GcsAutomation.AutomationWorker.csproj
+[2026-11-26 17:28:27] [INFO] Running (Add reference GcsAutomation.AutomationWorker.csproj -> GcsAutomation.AutomationTests.csproj): dotnet add D:\Projects\GCS_Automation_Tool\tests\GcsAutomation.AutomationTests\GcsAutomation.AutomationTests.csproj reference D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.AutomationWorker\GcsAutomation.AutomationWorker.csproj
+[2026-11-26 17:28:28] [INFO] Running (Create Angular 21 application (gcs-automation-ui)): npx --yes @angular/cli@21 new gcs-automation-ui --defaults --interactive=false --routing --style=scss --strict --ssr=false --skip-git --skip-install
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\core
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\shared
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\dashboard
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\update-jobs
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\ticket-analysis
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\tracker-management
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\region-management
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\studio-connection
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\pre-check
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\template-backup
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\subformat-resync
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\rule-group-resync
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\japan-workflow
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\approvals
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\evidence
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\reports
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui\src\app\administration
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\Customers
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\UpdateJobs
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\Tickets
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\Trackers
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\Regions
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\StudioSessions
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\PreChecks
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\Backups
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\SubformatResync
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\RuleGroupResync
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\JapanWorkflow
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\Approvals
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\Evidence
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\Audit
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Domain\Reports
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\Customers
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\UpdateJobs
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\Tickets
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\Trackers
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\Regions
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\StudioSessions
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\PreChecks
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\Backups
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\SubformatResync
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\RuleGroupResync
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\JapanWorkflow
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\Approvals
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\Evidence
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\Audit
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\Reports
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\Customers
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\UpdateJobs
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\Tickets
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\Trackers
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\Regions
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\StudioSessions
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\PreChecks
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\Backups
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\SubformatResync
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\RuleGroupResync
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\JapanWorkflow
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\Approvals
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\Evidence
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\Audit
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Infrastructure\Reports
+[2026-11-26 17:28:53] [INFO] Directory exists (skipped): D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.WebApi\Controllers
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.WebApi\Hubs
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.WebApi\Middleware
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.WebApi\Configuration
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.AutomationWorker\Workers
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.AutomationWorker\PageObjects
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.AutomationWorker\Orchestration
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.AutomationWorker\Services
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\database\migrations
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\database\schema
+[2026-11-26 17:28:53] [INFO] Created directory: D:\Projects\GCS_Automation_Tool\database\seed
+[2026-11-26 17:28:53] [INFO] File exists (preserved): D:\Projects\GCS_Automation_Tool\docs\Business-Workflow-Analysis.md
+[2026-11-26 17:28:53] [INFO] File exists (preserved): D:\Projects\GCS_Automation_Tool\docs\Requirements-Specification.md
+[2026-11-26 17:28:53] [INFO] Created file: D:\Projects\GCS_Automation_Tool\docs\Architecture.md
+[2026-11-26 17:28:53] [INFO] File exists (preserved): D:\Projects\GCS_Automation_Tool\docs\Business-Rules.md
+[2026-11-26 17:28:53] [INFO] File exists (preserved): D:\Projects\GCS_Automation_Tool\docs\Tracker-Data-Dictionary.md
+[2026-11-26 17:28:53] [INFO] File exists (preserved): D:\Projects\GCS_Automation_Tool\docs\Studio-Navigation-Mapping.md
+[2026-11-26 17:28:53] [INFO] Created file: D:\Projects\GCS_Automation_Tool\docs\Security-Requirements.md
+[2026-11-26 17:28:53] [INFO] Created file: D:\Projects\GCS_Automation_Tool\docs\API-Documentation.md
+[2026-11-26 17:28:53] [INFO] File exists (preserved): D:\Projects\GCS_Automation_Tool\docs\Implementation-Plan.md
+[2026-11-26 17:28:53] [INFO] File exists (preserved): D:\Projects\GCS_Automation_Tool\docs\Implementation-Status.md
+[2026-11-26 17:28:53] [INFO] File exists (preserved): D:\Projects\GCS_Automation_Tool\docs\Open-Questions.md
+[2026-11-26 17:28:53] [INFO] Created file: D:\Projects\GCS_Automation_Tool\docs\Test-Plan.md
+[2026-11-26 17:28:53] [INFO] Created file: D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.WebApi\Configuration\appsettings.Template.json
+[2026-11-26 17:28:53] [INFO] Created file: D:\Projects\GCS_Automation_Tool\database\schema\README.md
+[2026-11-26 17:28:53] [INFO] Running (Restore .NET solution packages): dotnet restore D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln
+[2026-11-26 17:28:57] [INFO] Running (Install Angular 21 npm dependencies): npm install
+[2026-11-26 17:29:36] [INFO] Running (Build .NET 9 solution): dotnet build D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln --no-restore --configuration Release
+[2026-11-26 17:29:45] [INFO] Running (Build Angular 21 frontend): npm run build
+[2026-11-26 17:29:58] [INFO] Running (Run baseline .NET tests): dotnet test D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln --no-build --configuration Release
+[2026-11-26 17:30:04] [SUCCESS] ============================================================
+[2026-11-26 17:30:04] [SUCCESS] GCS Automation Tool Initialization Completed Successfully!
+[2026-11-26 17:30:04] [INFO] Solution File : D:\Projects\GCS_Automation_Tool\GCS-Automation-Tool.sln
+[2026-11-26 17:30:04] [INFO] Frontend Path : D:\Projects\GCS_Automation_Tool\frontend\gcs-automation-ui
+[2026-11-26 17:30:04] [INFO] Docs Path     : D:\Projects\GCS_Automation_Tool\docs
+[2026-11-26 17:30:04] [INFO] Log File      : D:\Projects\GCS_Automation_Tool\logs\initialize-20261126-172616.log
+[2026-11-26 17:30:04] [WARN] Reminder      : Review appsettings.Template.json and Open-Questions.md before Phase 1 coding.
+[2026-11-26 17:30:04] [SUCCESS] ============================================================

@@ -1,0 +1,15 @@
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\bin\Release\net9.0\GcsAutomation.Application.deps.json
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\bin\Release\net9.0\GcsAutomation.Application.dll
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\bin\Release\net9.0\GcsAutomation.Application.pdb
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\bin\Release\net9.0\GcsAutomation.Domain.dll
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\bin\Release\net9.0\GcsAutomation.Domain.pdb
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\obj\Release\net9.0\GcsAutomation.Application.csproj.AssemblyReference.cache
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\obj\Release\net9.0\GcsAutomation.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\obj\Release\net9.0\GcsAutomation.Application.AssemblyInfoInputs.cache
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\obj\Release\net9.0\GcsAutomation.Application.AssemblyInfo.cs
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\obj\Release\net9.0\GcsAutomation.Application.csproj.CoreCompileInputs.cache
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\obj\Release\net9.0\GcsAutom.7555E940.Up2Date
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\obj\Release\net9.0\GcsAutomation.Application.dll
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\obj\Release\net9.0\refint\GcsAutomation.Application.dll
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\obj\Release\net9.0\GcsAutomation.Application.pdb
+D:\Projects\GCS_Automation_Tool\backend\GcsAutomation.Application\obj\Release\net9.0\ref\GcsAutomation.Application.dll
