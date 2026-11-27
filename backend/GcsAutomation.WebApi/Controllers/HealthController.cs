@@ -21,7 +21,7 @@ public sealed class HealthController : ControllerBase
     public IActionResult Get() => Ok(new
     {
         service = "GcsAutomation.WebApi",
-        runtime = ".NET 10 LTS (Supported through November 2028)",
+        runtime = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,
         status = "Healthy",
         utcTimestamp = DateTimeOffset.UtcNow
     });
