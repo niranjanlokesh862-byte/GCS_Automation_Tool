@@ -1,0 +1,76 @@
+## ----------------------------------------------------------------------
+## GCS Automation Tool - Enterprise .gitignore
+## Covers .NET 10 LTS, Angular 20, Playwright, EF Core, IDEs, and OS files
+## ----------------------------------------------------------------------
+
+# Build results and intermediate output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+dist/
+out-tsc/
+bazel-out/
+coverage/
+
+# .NET & Visual Studio
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.userprefs
+*.pidb
+*.booproj
+*.svclog
+*.publishsettings
+.vs/
+_ReSharper*/
+*.DotSettings.user
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+
+# JetBrains Rider / IntelliJ
+.idea/
+*.iml
+
+# Node / Angular Frontend
+**/node_modules/
+**/.angular/
+**/.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json.bak
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Databases & Local Secrets
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+appsettings.local.json
+appsettings.Secrets.json
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.tmp
+*.bak
+*.swp
+*~
