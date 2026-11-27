@@ -1,0 +1,18 @@
+<section class="stage-card">
+      <div class="stage-header">
+        <div>
+          <p class="eyebrow">Module Blueprint • {{ phaseLabel }}</p>
+          <h2>{{ title }}</h2>
+        </div>
+        <app-status-badge [label]="statusLabel" tone="info" />
+      </div>
+      <p class="description">{{ description }}</p>
+      <div class="guardrail-box">
+        <strong>Safety & Compliance Controls:</strong>
+        <ul>
+          <li>Zero hardcoded customer data, region codes, quarters, or Studio selectors.</li>
+          <li>Every mutation requires verified Studio state and explicit employee approval.</li>
+          <li>Credentials and OTPs remain strictly in volatile memory and are never persisted.</li>
+        </ul>
+      </div>
+    </section>

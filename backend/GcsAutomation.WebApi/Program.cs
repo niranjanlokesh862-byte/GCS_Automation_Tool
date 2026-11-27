@@ -23,7 +23,7 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "GCS Automation Tool API",
         Version = "v1",
-        Description = "Enterprise WERCS GCS Workflow Automation API (.NET 9). Note: .NET 9 EoS requires company approval before production deployment."
+        Description = "Enterprise WERCS GCS Workflow Automation API (.NET 10 LTS - Supported through November 2028)."
     });
 });
 

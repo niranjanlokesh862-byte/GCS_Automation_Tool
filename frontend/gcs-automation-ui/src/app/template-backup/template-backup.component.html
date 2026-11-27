@@ -1,0 +1,86 @@
+<div class="backup-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Module 7 • Authoring → Power Designer</p>
+            <h2>Old Authoring Template Backup</h2>
+          </div>
+          <select [ngModel]="selectedJobId()" (ngModelChange)="onJobSelected($event)" aria-label="Select Update Job">
+            <option value="">-- Select Update Job --</option>
+            @for (job of jobs(); track job.id) {
+              <option [value]="job.id">{{ job.jobReferenceNumber }} — {{ job.customerName }}</option>
+            }
+          </select>
+        </div>
+
+        @if (message()) {
+          <p class="msg" [class.error]="isError()">{{ message() }}</p>
+        }
+
+        @if (summary(); as s) {
+          <div class="policy-card">
+            @if (s.configuredPolicy; as pol) {
+              <strong>Central SOP Policy:</strong>
+              Code: <code>{{ pol.backupCode }}</code> •
+              Description Pattern: <code>{{ pol.descriptionPrefix }}{{ pol.dateFormat }}</code> •
+              Source Template: <code>{{ pol.sourceTemplateName }}</code>
+            } @else {
+              <span class="warn-text">BackupSopConfig/DefaultPolicy is not configured in Administration yet.</span>
+            }
+          </div>
+
+          <div class="summary-bar">
+            <app-status-badge [label]="'Applicable Non-Japan Regions: ' + s.applicableRegions.length" tone="info" />
+            <app-status-badge
+              [label]="s.allApplicableRegionsVerified ? 'ALL VERIFIED IN STUDIO' : 'VERIFICATION PENDING'"
+              [tone]="s.allApplicableRegionsVerified ? 'success' : 'warning'"
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Region</th>
+                  <th>Backup Code</th>
+                  <th>Description</th>
+                  <th>Source Template</th>
+                  <th>Studio Verified</th>
+                  <th>Completion Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (b of s.backups; track b.id) {
+                  <tr>
+                    <td><strong>{{ b.regionCode }}</strong></td>
+                    <td>{{ b.backupCode }}</td>
+                    <td>{{ b.backupDescription }}</td>
+                    <td>{{ b.sourceTemplateName }}</td>
+                    <td>
+                      <app-status-badge
+                        [label]="b.isVerifiedInStudio ? 'VERIFIED' : 'NOT VERIFIED'"
+                        [tone]="b.isVerifiedInStudio ? 'success' : 'danger'"
+                      />
+                    </td>
+                    <td>{{ b.completionResult }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div class="confirm-bar">
+            <input type="text" [(ngModel)]="remarks" placeholder="Backup confirmation remarks" />
+            <div class="btn-group">
+              <button type="button" class="btn-primary" [disabled]="!s.allApplicableRegionsVerified" (click)="confirm('Approved')">
+                Confirm All Backups &amp; Proceed
+              </button>
+              <button type="button" class="btn-secondary" (click)="confirm('Paused')">Pause</button>
+              <button type="button" class="btn-danger" (click)="confirm('Declined')">Decline</button>
+            </div>
+          </div>
+        } @else if (selectedJobId()) {
+          <p class="muted">No backup summary loaded yet.</p>
+        }
+      </section>
+    </div>

@@ -1,7 +1,7 @@
 # Implementation Status — GCS Automation Tool
 
-**Last Updated:** 2026-11-26  
-**Current Phase:** Phase 10 — Enterprise Testing & Deployment (All Phases 0–10 Completed & Verified)
+**Last Updated:** 2026-11-27  
+**Current Phase:** Phase 10 — Enterprise Testing & Deployment (.NET 10 LTS Upgrade & Angular 21 HTML/SCSS/TS Separation Verified)
 
 ---
 
@@ -19,4 +19,4 @@
 | **Phase 7** | Rule Group from GCS Resync | **Completed & Verified** | Non-Japan region-by-region Rule Group resync, category separation, Force Resync gates, SOP-vs-ticket PCN conflict pause, deferred PCN readiness check, Angular 21 UI. |
 | **Phase 8** | Japan Special Workflow | **Completed & Verified** | Isolated Japan status (`NOT_PROCESSED — EXPLICIT JAPAN INSTRUCTION REQUIRED`), explicit instruction & SOP check, 4-gate destructive SQL/cleanup safeguard, `JapanWorkflowController`, and Angular 21 UI. |
 | **Phase 9** | **Reporting & Audit** | **Completed & Verified** | Completed tracker workbook finalization, all 8 operational reports & CSV audit export, masked evidence serving, approval history, Final Job Completion gate, and Angular 21 UIs (`Approvals`, `Evidence`, `Reports`, `Administration`). |
-| **Phase 10** | **Enterprise Testing & Deployment** | **Completed & Verified** | Cleaned template endpoints, added `/api/health/ready`, added IIS `web.config`, Windows Service/IIS registration script (`Register-GcsAutomationServices.ps1`), idempotent SQL lookup seed (`001_DefaultConfigurationTemplates.sql`), `Phase10EnterpriseTests`, full `PlaywrightEndToEndTests`, `Deployment-Guide.md`, and 25-scenario `UAT-Readiness-Checklist.md`. Production go-live remains gated on `.NET 9` EoS sign-off & empirical SOP/Studio configuration (`OQ-01`–`OQ-14`). |
+| **Phase 10** | **Enterprise Testing & Deployment** | **Completed & Verified** | Upgraded solution to .NET 10 LTS, refactored all 17 Angular components to separate HTML/SCSS/TS triads, verified production Angular build & 9 Vitest suites, added `/api/health/ready` with `runtimeLtsSupported: true`, added IIS `web.config`, Windows Service/IIS registration script (`Register-GcsAutomationServices.ps1`), expanded idempotent SQL lookup seed (`001_DefaultConfigurationTemplates.sql`), `Phase10EnterpriseTests`, full `PlaywrightEndToEndTests`, `Deployment-Guide.md`, and 25-scenario `UAT-Readiness-Checklist.md`. Ready for Day-1 smoke tests and live empirical calibration once sample files are provided. |

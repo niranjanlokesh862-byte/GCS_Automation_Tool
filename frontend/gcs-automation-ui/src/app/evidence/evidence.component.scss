@@ -1,0 +1,11 @@
+.evidence-layout { display: grid; gap: 1.25rem; }
+    .panel { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem 1.5rem; }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+    .eyebrow { margin: 0 0 0.2rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; }
+    h2 { margin: 0; color: #0f172a; }
+    select { padding: 0.45rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px; min-width: 240px; }
+    .table-wrap { overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .data-table th, .data-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    .btn-link { color: #1d4ed8; font-weight: 600; text-decoration: none; }
+    .muted { color: #475569; }

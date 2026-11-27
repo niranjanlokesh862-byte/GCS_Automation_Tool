@@ -1,0 +1,98 @@
+<div class="japan-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Module 9 • Isolated Controlled Procedure</p>
+            <h2>Japan Separate Controlled Workflow</h2>
+          </div>
+          <select [ngModel]="selectedJobId()" (ngModelChange)="onJobSelected($event)" aria-label="Select Update Job">
+            <option value="">-- Select Update Job --</option>
+            @for (job of jobs(); track job.id) {
+              <option [value]="job.id">{{ job.jobReferenceNumber }} — {{ job.customerName }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="isolation-banner">
+          <strong>Mandatory Isolation Rule:</strong>
+          Japan is never processed in standard Subformat or Rule Group loops. Without explicit authorized
+          instructions and approved Japan SOP, status remains
+          <code>NOT_PROCESSED — EXPLICIT JAPAN INSTRUCTION REQUIRED</code>. Destructive SQL/cleanup never runs automatically.
+        </div>
+
+        @if (message()) {
+          <p class="msg" [class.error]="isError()">{{ message() }}</p>
+        }
+
+        @if (status(); as st) {
+          <div class="summary-bar">
+            <app-status-badge [label]="st.japanStatusLabel" [tone]="st.japanDetectedInStudio ? 'warning' : 'neutral'" />
+            <app-status-badge
+              [label]="st.hasApprovedJapanSop ? 'Approved Japan SOP Configured' : 'Japan SOP Missing'"
+              [tone]="st.hasApprovedJapanSop ? 'success' : 'danger'"
+            />
+          </div>
+
+          @if (st.detectedJapanEntries.length > 0) {
+            <p class="muted"><strong>Detected Studio Japan Entries:</strong> {{ st.detectedJapanEntries.join(', ') }}</p>
+          }
+
+          <div class="japan-grid">
+            <div class="card">
+              <h3>Submit Explicit Japan Instructions</h3>
+              <textarea
+                rows="4"
+                [(ngModel)]="explicitInstructions"
+                placeholder="Enter explicit employee instructions for Japan (never invent procedures)..."
+              ></textarea>
+
+              <label class="checkbox-row">
+                <input type="checkbox" [(ngModel)]="includesDestructiveCleanup" />
+                Includes destructive Japan_Steps cleanup / SQL operation
+              </label>
+
+              @if (includesDestructiveCleanup) {
+                <div class="safety-gates">
+                  <strong>4-Gate Destructive Operation Safeguard:</strong>
+                  <label class="checkbox-row">
+                    <input type="checkbox" [(ngModel)]="verifiedBackupConfirmed" />
+                    Verified appropriate backup exists
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" [(ngModel)]="studioPermissionConfirmed" />
+                    Company policy &amp; Studio permissions explicitly permit execution
+                  </label>
+                </div>
+              }
+
+              <div class="btn-group">
+                <button type="button" class="btn-primary" (click)="submitInstruction()">
+                  Submit Japan Instruction for Approval
+                </button>
+                <button type="button" class="btn-secondary" (click)="leaveNotProcessed()">
+                  Record NOT_PROCESSED &amp; Continue
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Authorized Japan Approval Gate</h3>
+              @if (japanApproval(); as ap) {
+                <p><strong>Instruction:</strong> {{ ap.promptMessage }}</p>
+                <input type="text" [(ngModel)]="decisionRemarks" placeholder="Authorizer remarks" />
+                <div class="btn-group">
+                  <button type="button" class="btn-primary" (click)="decide(ap.id, 'Approved')">
+                    Authorize Japan Execution
+                  </button>
+                  <button type="button" class="btn-danger" (click)="decide(ap.id, 'Declined')">
+                    Decline
+                  </button>
+                </div>
+              } @else {
+                <p class="muted">No pending Japan approval request.</p>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    </div>

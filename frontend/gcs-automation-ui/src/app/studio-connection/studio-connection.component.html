@@ -1,0 +1,117 @@
+<div class="studio-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Module 5 • Allowlist Validation, Volatile Credentials &amp; Manual MFA</p>
+            <h2>Customer Studio Connection</h2>
+          </div>
+          <div class="header-controls">
+            <select [ngModel]="selectedJobId()" (ngModelChange)="onJobSelected($event)" aria-label="Select Update Job">
+              <option value="">-- Select Update Job --</option>
+              @for (job of jobs(); track job.id) {
+                <option [value]="job.id">{{ job.jobReferenceNumber }} — {{ job.customerName }} ({{ job.status }})</option>
+              }
+            </select>
+            <app-status-badge
+              [label]="hub.connected() ? 'SignalR Live' : 'SignalR Standby'"
+              [tone]="hub.connected() ? 'success' : 'neutral'"
+            />
+          </div>
+        </div>
+
+        <div class="security-banner">
+          <strong>Credential Security Guarantee:</strong>
+          Studio passwords and OTPs are never written to SQL Server, tracker workbooks, application logs,
+          screenshots, or SignalR payloads. Credentials remain in short-lived encrypted volatile memory only
+          and are cleared automatically when login submits, expires, or disconnects.
+        </div>
+
+        @if (feedback()) {
+          <p class="feedback" [class.error]="isError()">{{ feedback() }}</p>
+        }
+
+        @if (selectedJob(); as job) {
+          <div class="connection-grid">
+            <div class="card">
+              <h3>1. Validate Studio URL &amp; Connect</h3>
+              <label>
+                Target Studio URL *
+                <input type="url" [(ngModel)]="studioUrl" placeholder="https://..." autocomplete="off" />
+              </label>
+
+              <div class="row-actions">
+                <button type="button" class="btn-secondary" (click)="validateUrl()">
+                  Verify URL Allowlist
+                </button>
+                @if (urlCheck(); as check) {
+                  <app-status-badge
+                    [label]="check.isAllowed ? 'ALLOWLISTED' : 'BLOCKED'"
+                    [tone]="check.isAllowed ? 'success' : 'danger'"
+                  />
+                }
+              </div>
+
+              @if (urlCheck()?.rejectionReason; as reason) {
+                <p class="error-note">{{ reason }}</p>
+              }
+
+              <label>
+                Studio Username *
+                <input type="text" [(ngModel)]="username" autocomplete="off" placeholder="Employee Studio username" />
+              </label>
+
+              <label>
+                Studio Password *
+                <input type="password" [(ngModel)]="password" autocomplete="new-password" placeholder="Volatile memory only" />
+              </label>
+
+              <div class="row-actions">
+                <button type="button" class="btn-primary" [disabled]="!canSubmitConnect()" (click)="connect()">
+                  Initialize Isolated Studio Connection
+                </button>
+              </div>
+              <small class="muted">Current Job Status: {{ job.status }}</small>
+            </div>
+
+            <div class="card">
+              <h3>2. Session Lifecycle &amp; Manual MFA Gate</h3>
+              @if (session(); as s) {
+                <dl class="session-details">
+                  <dt>Session State</dt>
+                  <dd><app-status-badge [label]="s.sessionState" [tone]="sessionTone(s.sessionState)" /></dd>
+                  <dt>Target URL</dt>
+                  <dd>{{ s.targetStudioUrl }}</dd>
+                  <dt>MFA Required</dt>
+                  <dd>{{ s.mfaRequired ? 'Yes — Manual Employee Completion Required' : 'No / Pending Check' }}</dd>
+                  <dt>Started (UTC)</dt>
+                  <dd>{{ s.startedAtUtc }}</dd>
+                  @if (s.terminationReason) {
+                    <dt>Termination Reason</dt>
+                    <dd>{{ s.terminationReason }}</dd>
+                  }
+                </dl>
+
+                @if (s.sessionState === 'AwaitingMfa' || s.jobStatus === 'PausedForMfa') {
+                  <div class="mfa-box">
+                    <strong>Manual MFA Pause Active</strong>
+                    <p>Complete the MFA challenge directly in the isolated Studio session. Workflow remains paused indefinitely until you confirm.</p>
+                    <input type="text" [(ngModel)]="mfaRemarks" placeholder="Optional confirmation remarks" />
+                    <button type="button" class="btn-primary" (click)="confirmMfa()">
+                      Confirm MFA Completed &amp; Resume
+                    </button>
+                  </div>
+                }
+
+                <div class="row-actions">
+                  <button type="button" class="btn-danger" (click)="disconnect()">
+                    Disconnect &amp; Clear Volatile Credentials
+                  </button>
+                </div>
+              } @else {
+                <p class="muted">No Studio session started for {{ job.jobReferenceNumber }} yet.</p>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    </div>

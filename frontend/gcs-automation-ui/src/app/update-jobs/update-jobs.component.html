@@ -1,0 +1,166 @@
+<div class="jobs-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Module 1 • Update Job Creation</p>
+            <h2>Create Customer Update Job</h2>
+          </div>
+        </div>
+
+        <form [formGroup]="jobForm" (ngSubmit)="createJob()" class="job-form">
+          <label>
+            Customer Code *
+            <input type="text" formControlName="customerCode" placeholder="Enter customer code" />
+          </label>
+          <label>
+            Customer Name *
+            <input type="text" formControlName="customerName" placeholder="Enter customer name" />
+          </label>
+          <label>
+            Environment Name *
+            <input type="text" formControlName="environmentName" placeholder="e.g. UAT / PROD" />
+          </label>
+          <label>
+            Environment Type *
+            <select formControlName="environmentType">
+              <option value="NonProduction">Non-Production</option>
+              <option value="Production">Production</option>
+            </select>
+          </label>
+          <label>
+            Customer Classification *
+            <select formControlName="customerClassification">
+              <option value="Unknown">Unknown (Requires Confirmation)</option>
+              <option value="ELite">eLite</option>
+              <option value="ManagedServices">Managed Services</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>
+            Ticket Number *
+            <input type="text" formControlName="ticketNumber" placeholder="Ticket reference" />
+          </label>
+          <label>
+            Requested Quarter *
+            <input type="text" formControlName="requestedQuarter" placeholder="Quarter from ticket" />
+          </label>
+          <label>
+            Expected Region Count
+            <input type="number" min="0" formControlName="expectedRegionCount" placeholder="Optional" />
+          </label>
+          <label class="full-span">
+            Customer Studio URL *
+            <input type="url" formControlName="studioUrl" placeholder="https://..." />
+          </label>
+
+          <div class="form-actions full-span">
+            <button type="submit" class="btn-primary" [disabled]="jobForm.invalid || busy()">
+              {{ busy() ? 'Creating...' : 'Create Update Job' }}
+            </button>
+          </div>
+        </form>
+
+        @if (feedbackMessage()) {
+          <p class="feedback" [class.error]="isError()">{{ feedbackMessage() }}</p>
+        }
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Active &amp; Recent Jobs</p>
+            <h2>Select Job to Upload Excel Tracker &amp; Tickets</h2>
+          </div>
+          <button type="button" class="btn-secondary" (click)="loadJobs()">Refresh</button>
+        </div>
+
+        @if (jobs().length === 0) {
+          <p class="muted">No update jobs found yet. Create a job above to upload your Excel tracker and ticket files.</p>
+        } @else {
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Job Ref</th>
+                  <th>Customer</th>
+                  <th>Ticket</th>
+                  <th>Env</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (job of jobs(); track job.id) {
+                  <tr [class.selected-row]="selectedJob()?.id === job.id">
+                    <td><strong>{{ job.jobReferenceNumber }}</strong></td>
+                    <td>{{ job.customerName }} ({{ job.customerCode }})</td>
+                    <td>{{ job.ticketNumber }}</td>
+                    <td>{{ job.environmentType }}</td>
+                    <td><app-status-badge [label]="job.status" tone="info" /></td>
+                    <td>
+                      <button type="button" class="btn-link" (click)="selectJob(job)">Manage Files</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+
+      @if (selectedJob(); as job) {
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Module 1 &amp; 3 • Document Ingestion</p>
+              <h2>Upload Files for {{ job.jobReferenceNumber }}</h2>
+            </div>
+            <div class="quick-links">
+              <a class="btn-secondary" [routerLink]="['/tracker-management']" [queryParams]="{ jobId: job.id }">
+                Open Excel Preview
+              </a>
+              <a class="btn-secondary" [routerLink]="['/ticket-analysis']" [queryParams]="{ jobId: job.id }">
+                Analyze Tickets
+              </a>
+            </div>
+          </div>
+
+          <div class="upload-grid">
+            <div class="upload-card">
+              <h3>1. Customer Tracker Template (.xlsx)</h3>
+              <p class="muted">Original workbook is preserved immutably; all visible and hidden sheets are discovered dynamically.</p>
+              <input type="file" accept=".xlsx" (change)="onTrackerSelected($event)" />
+              @if (documents()?.tracker; as tracker) {
+                <div class="doc-meta">
+                  <strong>Uploaded:</strong> {{ tracker.fileName }} ({{ documents()?.trackerSchema?.worksheetCount ?? 0 }} sheets)
+                </div>
+              }
+            </div>
+
+            <div class="upload-card">
+              <h3>2. Customer Ticket Attachments (Multiple)</h3>
+              <p class="muted">Supports PDF, DOCX, XLSX, images (PNG/JPG/TIFF/BMP), and TXT.</p>
+              <input type="file" multiple accept=".pdf,.docx,.xlsx,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.txt" (change)="onTicketsSelected($event)" />
+              @if (documents()?.tickets?.length) {
+                <ul class="doc-list">
+                  @for (t of documents()!.tickets; track t.id) {
+                    <li>{{ t.fileName }} — <small>{{ t.scanStatus }}</small></li>
+                  }
+                </ul>
+              }
+            </div>
+
+            <div class="upload-card">
+              <h3>3. Region Instruction Excel (.xlsx)</h3>
+              <p class="muted">Supporting reference only. Customer Studio remains the authoritative source for regions.</p>
+              <input type="file" accept=".xlsx" (change)="onRegionInstructionSelected($event)" />
+              @if (documents()?.regionInstruction; as regDoc) {
+                <div class="doc-meta">
+                  <strong>Uploaded:</strong> {{ regDoc.fileName }}
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      }
+    </div>

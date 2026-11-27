@@ -10,7 +10,7 @@
 | Layer | Specification | Notes |
 |---|---|---|
 | Frontend | Angular 21 (TypeScript) | Feature-modular SPA |
-| Backend | .NET 9 / ASP.NET Core Web API (C#) | Clean layered architecture + Worker Service |
+| Backend | .NET 10 LTS / ASP.NET Core Web API (C#) | Clean layered architecture + Worker Service |
 | Database | Microsoft SQL Server + EF Core 9 | Normalized schema, migrations, optimistic concurrency |
 | Browser Automation | Playwright for .NET | Isolated per-job contexts, Page Object Model |
 | API Documentation | Swagger / OpenAPI | Enabled for backend contracts |
@@ -18,8 +18,8 @@
 | Authentication | Company-approved identity/auth | RBAC enforced across API & UI |
 | Hosting | Internal Windows Server / IIS | Subject to company deployment standards |
 
-> **Runtime Lifecycle Risk Disclosure (.NET 9):**  
-> .NET 9 (STS) has reached end of support. Before production deployment, formal security risk acknowledgment and company architecture approval are required (or an approved migration path to an LTS runtime must be authorized).
+> **Runtime Lifecycle Standard (.NET 10 LTS):**  
+> Targets .NET 10 (Long Term Support, supported through November 2028), ensuring security updates and long-term Microsoft enterprise support.
 
 ---
 

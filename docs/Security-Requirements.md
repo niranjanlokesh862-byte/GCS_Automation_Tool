@@ -7,7 +7,7 @@
 3. **Secret Redaction:** `RegexSecretRedactor` scrubs passwords, OTPs, cookies, and bearer tokens before `AuditEvents`, exceptions, or SignalR notifications.
 4. **Append-Only Audit Trail:** `GcsDbContext.SaveChangesAsync` rejects any `Modified` or `Deleted` state transitions on `AuditEvent` entities.
 5. **Authentication & RBAC:** `CompanyAuthenticationHandler` integrates company-approved identity headers/OIDC and fails closed in non-development environments when unconfigured.
-6. **.NET 9 Lifecycle Risk:** .NET 9 has reached end of support; production deployment requires formal company InfoSec/Architecture sign-off.
+6. **.NET 10 LTS Runtime Standard:** Solution targets supported .NET 10 LTS (Long Term Support through November 2028), eliminating unsupported STS runtime security risks.
 
 ## Upcoming Phase Security Controls
 

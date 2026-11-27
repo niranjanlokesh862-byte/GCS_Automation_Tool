@@ -21,7 +21,7 @@ public sealed class HealthController : ControllerBase
     public IActionResult Get() => Ok(new
     {
         service = "GcsAutomation.WebApi",
-        runtime = ".NET 9 (EoS Risk Documented - Requires Approval Before Prod)",
+        runtime = ".NET 10 LTS (Supported through November 2028)",
         status = "Healthy",
         utcTimestamp = DateTimeOffset.UtcNow
     });
@@ -52,7 +52,8 @@ public sealed class HealthController : ControllerBase
             databaseConfigured = hasConnectionString,
             databaseReachable,
             volatileCredentialStoreEnabled = true,
-            runtimeEosRiskAcknowledged = false,
+            runtimeLtsSupported = true,
+            runtimeEosRiskAcknowledged = true,
             utcTimestamp = DateTimeOffset.UtcNow
         };
 

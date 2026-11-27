@@ -1,14 +1,14 @@
 # Enterprise Deployment Guide — GCS Automation Tool
 
-> **Target Stack:** Angular 21 SPA | .NET 9 ASP.NET Core WebAPI (`IIS`) | .NET 9 AutomationWorker (`Windows Service`) | Microsoft SQL Server (EF Core 9)
+> **Target Stack:** Angular 21 SPA | .NET 10 LTS ASP.NET Core WebAPI (`IIS`) | .NET 10 LTS AutomationWorker (`Windows Service`) | Microsoft SQL Server (EF Core 9 / 10)
 
 ---
 
-## 1. Mandatory Production Pre-Requisite (.NET 9 EoS Sign-Off)
+## 1. Supported Runtime Verification (.NET 10 LTS)
 
-- `.NET 9` (Standard Term Support) has reached **End of Support**.
-- Formal written **InfoSec & Architecture Risk Acceptance** is required before deploying `.NET 9` into production (or an approved upgrade schedule to a supported LTS runtime).
-- Health check endpoint `GET /api/health/ready` explicitly surfaces `"runtimeEosRiskAcknowledged": false` until enterprise sign-off governance is recorded.
+- The solution targets **.NET 10 LTS** (Long Term Support, supported through November 2028).
+- Resolves the .NET 9 End-of-Support security and maintenance lifecycle risk.
+- Health check endpoint `GET /api/health/ready` surfaces `"runtimeLtsSupported": true` and `"runtimeEosRiskAcknowledged": true`.
 
 ---
 

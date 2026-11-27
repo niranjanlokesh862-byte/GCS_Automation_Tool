@@ -28,14 +28,12 @@ param(
     [string]$WorkerServiceName = "GcsAutomationWorker",
 
     [Parameter(Mandatory = $false)]
-    [switch]$AcknowledgeDotNet9EosRisk
+    [switch]$AcknowledgeLtsRuntime
 )
 
 $ErrorActionPreference = "Stop"
 
-if (-not $AcknowledgeDotNet9EosRisk) {
-    Write-Warning ".NET 9 (STS) has reached End of Support. Pass -AcknowledgeDotNet9EosRisk only after company InfoSec/Architecture risk sign-off is documented."
-}
+Write-Host "Target Runtime: .NET 10 LTS (Supported through November 2028)" -ForegroundColor Green
 
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $ApiPublishDir = Join-Path $DeployRoot "webapi"
@@ -51,7 +49,7 @@ foreach ($dir in @($DeployRoot, $ApiPublishDir, $WorkerPublishDir, $FrontendPubl
     }
 }
 
-Write-Host "[1/5] Publishing .NET 9 WebApi and AutomationWorker..." -ForegroundColor Cyan
+Write-Host "[1/5] Publishing .NET 10 LTS WebApi and AutomationWorker..." -ForegroundColor Cyan
 dotnet publish (Join-Path $RepoRoot "backend\GcsAutomation.WebApi\GcsAutomation.WebApi.csproj") -c Release -o $ApiPublishDir --no-restore
 dotnet publish (Join-Path $RepoRoot "backend\GcsAutomation.AutomationWorker\GcsAutomation.AutomationWorker.csproj") -c Release -o $WorkerPublishDir --no-restore
 Copy-Item (Join-Path $PSScriptRoot "..\iis\web.config") (Join-Path $ApiPublishDir "web.config") -Force

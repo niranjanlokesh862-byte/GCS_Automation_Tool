@@ -1,0 +1,97 @@
+<div class="region-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Module 4 • Customer Studio is the Authoritative Source</p>
+            <h2>Studio Region Discovery &amp; Reconciliation</h2>
+          </div>
+          <select [ngModel]="selectedJobId()" (ngModelChange)="onJobSelected($event)" aria-label="Select Update Job">
+            <option value="">-- Select Update Job --</option>
+            @for (job of jobs(); track job.id) {
+              <option [value]="job.id">{{ job.jobReferenceNumber }} — {{ job.customerName }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="policy-note">
+          <strong>Mandatory Business Rule:</strong>
+          Region Instruction Excel is supporting reference only and never overrides Customer Studio.
+          Global, Transportation, and PCN entries are classified separately from geographical regions.
+          Japan is isolated from standard regional loops.
+        </div>
+
+        @if (message()) {
+          <p class="msg" [class.error]="isError()">{{ message() }}</p>
+        }
+
+        @if (summary(); as s) {
+          <div class="count-compare" [class.mismatch]="s.hasRegionMismatch">
+            <div>
+              <strong>Expected Geographical Regions (Ticket):</strong> {{ s.expectedRegionCount ?? 'Not Specified' }}
+              &nbsp;|&nbsp;
+              <strong>Detected Geographical Regions (Studio):</strong> {{ s.detectedGeographicalRegionCount }}
+            </div>
+            <app-status-badge
+              [label]="s.hasRegionMismatch ? 'MISMATCH — APPROVAL REQUIRED' : 'MATCH / RECONCILED'"
+              [tone]="s.hasRegionMismatch ? 'danger' : 'success'"
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Studio Screen</th>
+                  <th>Region / Entry Name</th>
+                  <th>Category</th>
+                  <th>Standard Resync?</th>
+                  <th>Confirmation</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (r of s.discoveredRegions; track r.id) {
+                  <tr>
+                    <td>{{ r.sourceScreen }}</td>
+                    <td><strong>{{ r.regionCodeOrName }}</strong></td>
+                    <td>
+                      <select [(ngModel)]="categoryEdits[r.id]">
+                        <option value="Geographical">Geographical</option>
+                        <option value="Global">Global</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Pcn">PCN</option>
+                        <option value="Japan">Japan (Isolated)</option>
+                        <option value="Unclassified">Unclassified</option>
+                      </select>
+                    </td>
+                    <td>
+                      @if (r.isJapan) {
+                        <app-status-badge label="EXCLUDED (JAPAN)" tone="warning" />
+                      } @else if (categoryEdits[r.id] === 'Geographical') {
+                        <app-status-badge label="Included" tone="success" />
+                      } @else {
+                        <app-status-badge label="Separate Category" tone="info" />
+                      }
+                    </td>
+                    <td>
+                      <app-status-badge
+                        [label]="r.isConfirmedByEmployee ? 'Confirmed' : 'Pending Review'"
+                        [tone]="r.isConfirmedByEmployee ? 'success' : 'warning'"
+                      />
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div class="confirm-bar">
+            <input type="text" [(ngModel)]="remarks" placeholder="Investigation notes / approval remarks" />
+            <button type="button" class="btn-primary" (click)="confirmRegions()">
+              Confirm Region List &amp; Categories
+            </button>
+          </div>
+        } @else if (selectedJobId()) {
+          <p class="muted">No Studio region discoveries recorded for this job yet.</p>
+        }
+      </section>
+    </div>

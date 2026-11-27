@@ -1,0 +1,106 @@
+<div class="subformat-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Module 8 • Standard Order: Supplement → Reference → Labels → Reserved Data</p>
+            <h2>Subformat from GCS Resync</h2>
+          </div>
+          <div class="controls-row">
+            <select [ngModel]="selectedJobId()" (ngModelChange)="onJobSelected($event)" aria-label="Select Update Job">
+              <option value="">-- Select Update Job --</option>
+              @for (job of jobs(); track job.id) {
+                <option [value]="job.id">{{ job.jobReferenceNumber }} — {{ job.customerName }}</option>
+              }
+            </select>
+            @if (selectedJobId() && summary()?.records?.length === 0) {
+              <button type="button" class="btn-primary" (click)="initializeQueue()">Initialize Region Queue</button>
+            }
+          </div>
+        </div>
+
+        @if (message()) {
+          <p class="msg" [class.error]="isError()">{{ message() }}</p>
+        }
+
+        @if (summary(); as s) {
+          <div class="summary-bar">
+            <app-status-badge [label]="'Job Status: ' + s.jobStatus" tone="info" />
+            <app-status-badge [label]="'Active Region: ' + (s.activeRegion || 'All Complete')" tone="success" />
+            <app-status-badge [label]="'Standard Regions (Japan Excluded): ' + s.standardRegions.length" tone="neutral" />
+            @if (s.deferredPcnRecords.length > 0) {
+              <app-status-badge
+                [label]="'PCN Deferred Until After Rule Group: ' + s.deferredPcnRecords.length"
+                tone="warning"
+              />
+            }
+          </div>
+
+          @if (pendingApprovals().length > 0) {
+            <div class="checkpoint-box">
+              <h3>Employee Action Checkpoints</h3>
+              @for (ap of pendingApprovals(); track ap.id) {
+                <div class="checkpoint-item">
+                  <div>
+                    <strong>{{ ap.promptTitle }}</strong>
+                    <p>{{ ap.promptMessage }}</p>
+                  </div>
+                  <div class="btn-group">
+                    @if (ap.approvalType === 'ForceResync') {
+                      <button type="button" class="btn-primary" (click)="decideForceResyncFromUi(ap, 'Approved')">
+                        Approve Force Resync
+                      </button>
+                      <button type="button" class="btn-secondary" (click)="decideForceResyncFromUi(ap, 'Paused')">
+                        Pause Workflow
+                      </button>
+                      <button type="button" class="btn-danger" (click)="decideForceResyncFromUi(ap, 'Declined')">
+                        Decline
+                      </button>
+                    } @else {
+                      <button type="button" class="btn-primary" (click)="continueCheckpoint(ap.id, 'Approved')">
+                        Confirm &amp; Continue
+                      </button>
+                      <button type="button" class="btn-danger" (click)="continueCheckpoint(ap.id, 'Declined')">
+                        Halt
+                      </button>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Region</th>
+                  <th>Order</th>
+                  <th>Item</th>
+                  <th>Present?</th>
+                  <th>Initial Action</th>
+                  <th>After Force Resync</th>
+                  <th>Import Status</th>
+                  <th>Final Action</th>
+                  <th>Step Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (r of s.records; track r.id) {
+                  <tr [class.active-region-row]="r.regionCode === s.activeRegion">
+                    <td><strong>{{ r.regionCode }}</strong></td>
+                    <td>{{ r.executionOrder }}</td>
+                    <td>{{ r.itemDescription }}</td>
+                    <td>{{ r.isPresentInStudio ? 'Yes' : 'Absent' }}</td>
+                    <td>{{ r.initialAction || '-' }}</td>
+                    <td>{{ r.actionAfterForceResync || '-' }}</td>
+                    <td>{{ r.importStatus || '-' }}</td>
+                    <td>{{ r.finalAction || '-' }}</td>
+                    <td><app-status-badge [label]="r.stepStatus" [tone]="statusTone(r.stepStatus)" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    </div>

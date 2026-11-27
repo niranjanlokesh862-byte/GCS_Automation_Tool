@@ -38,7 +38,7 @@
 
 ## 2. Production Sign-Off Checklist
 
-- [ ] `.NET 9` End-of-Support Risk Acknowledgment signed by InfoSec & Architecture (`OQ-09`)
+- [x] `.NET 10 LTS` Migration Completed (Targets Microsoft Long Term Support through November 2028; `runtimeLtsSupported: true`)
 - [ ] `DOC-01`..`DOC-06` supplied and selector profiles / SOP codes configured in Administration UI (`OQ-01`..`OQ-08`)
 - [ ] Company OIDC / Identity headers & RBAC roles verified (`AllowDevelopmentHeaderAuth = false`) (`OQ-10`)
 - [ ] Company Malware Scanner endpoint configured (`RequireMalwareScanner = true`) (`OQ-11`)

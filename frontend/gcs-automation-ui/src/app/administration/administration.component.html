@@ -1,0 +1,71 @@
+<div class="admin-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Centralized Governance • Zero Hardcoded Business Data</p>
+            <h2>Business-Rule &amp; Studio Policy Configuration</h2>
+          </div>
+          <button type="button" class="btn-secondary" (click)="load()">Refresh</button>
+        </div>
+
+        @if (message()) {
+          <p class="msg" [class.error]="isError()">{{ message() }}</p>
+        }
+
+        <div class="config-form">
+          <label>
+            Category
+            <select [(ngModel)]="category">
+              <option value="StudioAllowlist">StudioAllowlist</option>
+              <option value="QuarterDefinitions">QuarterDefinitions</option>
+              <option value="RegionCategoryMappings">RegionCategoryMappings</option>
+              <option value="BackupSopConfig">BackupSopConfig</option>
+              <option value="TrackerMappings">TrackerMappings</option>
+              <option value="PcnOrderingPolicy">PcnOrderingPolicy</option>
+              <option value="JapanSopPolicy">JapanSopPolicy</option>
+              <option value="StudioSelectors">StudioSelectors</option>
+            </select>
+          </label>
+          <label>
+            Config Key *
+            <input type="text" [(ngModel)]="configKey" placeholder="e.g. DefaultPolicy / ApprovedOrder" />
+          </label>
+          <label class="full-span">
+            JSON Value *
+            <textarea rows="3" [(ngModel)]="configValueJson" placeholder='{"key":"value"}'></textarea>
+          </label>
+          <label class="full-span">
+            Description
+            <input type="text" [(ngModel)]="description" placeholder="Optional policy note" />
+          </label>
+          <div class="full-span">
+            <button type="button" class="btn-primary" [disabled]="!configKey.trim() || !configValueJson.trim()" (click)="save()">
+              Save Configuration
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Key</th>
+                <th>JSON Value</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of configs(); track item.id) {
+                <tr>
+                  <td><strong>{{ item.category }}</strong></td>
+                  <td>{{ item.configKey }}</td>
+                  <td><code>{{ item.configValueJson }}</code></td>
+                  <td><app-status-badge [label]="item.isActive ? 'Active' : 'Inactive'" tone="success" /></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>

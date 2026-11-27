@@ -1,0 +1,96 @@
+<div class="ticket-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Module 2 • Extraction, Conflict Detection &amp; Classification Gate</p>
+            <h2>Customer Ticket Analysis</h2>
+          </div>
+          <div class="controls-row">
+            <select [ngModel]="selectedJobId()" (ngModelChange)="onJobSelected($event)" aria-label="Select Job">
+              <option value="">-- Select Update Job --</option>
+              @for (job of jobs(); track job.id) {
+                <option [value]="job.id">{{ job.jobReferenceNumber }} — {{ job.customerName }}</option>
+              }
+            </select>
+            <button type="button" class="btn-primary" [disabled]="!selectedJobId()" (click)="runAnalysis()">
+              Analyze Uploaded Tickets
+            </button>
+          </div>
+        </div>
+
+        @if (message()) {
+          <p class="msg" [class.error]="isError()">{{ message() }}</p>
+        }
+
+        @if (summary(); as s) {
+          <div class="summary-bar">
+            <app-status-badge [label]="'Job Status: ' + s.jobStatus" tone="info" />
+            <app-status-badge [label]="'Extracted Fields: ' + s.totalFields" tone="neutral" />
+            <app-status-badge [label]="'Conflicts: ' + s.conflictCount" [tone]="s.conflictCount > 0 ? 'danger' : 'success'" />
+            <app-status-badge [label]="'Review Needed: ' + s.reviewRequiredCount" [tone]="s.reviewRequiredCount > 0 ? 'warning' : 'success'" />
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Extracted Value</th>
+                  <th>Confirmed Value *</th>
+                  <th>Source Evidence</th>
+                  <th>Flags</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (f of s.fields; track f.id) {
+                  <tr>
+                    <td><strong>{{ f.fieldName }}</strong></td>
+                    <td>{{ f.extractedValue || '(Unreadable / Not Extracted)' }}</td>
+                    <td>
+                      <input
+                        type="text"
+                        class="confirm-input"
+                        [(ngModel)]="confirmedEdits[f.id]"
+                        placeholder="Confirm or correct value"
+                      />
+                    </td>
+                    <td>
+                      <div class="evidence-cell">
+                        <small>{{ f.sourcePageOrLocation }}</small>
+                        <div>{{ f.sourceEvidenceSnippet }}</div>
+                      </div>
+                    </td>
+                    <td>
+                      @if (f.hasConflict) {
+                        <app-status-badge label="CONFLICT" tone="danger" />
+                      } @else if (f.requiresReview && !f.isConfirmed) {
+                        <app-status-badge label="REVIEW REQUIRED" tone="warning" />
+                      } @else if (f.isConfirmed) {
+                        <app-status-badge label="CONFIRMED" tone="success" />
+                      } @else {
+                        <app-status-badge label="PENDING" tone="neutral" />
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div class="gate-box">
+            <label>
+              Customer Classification Gate:
+              <select [(ngModel)]="selectedClassification">
+                <option value="ELite">eLite (Continue after verification)</option>
+                <option value="ManagedServices">Managed Services (Pause &amp; Route to PM Team)</option>
+                <option value="Unknown">Unknown (Pause for Confirmation)</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <button type="button" class="btn-primary" (click)="confirmAll()">
+              Confirm Values &amp; Evaluate Classification Gate
+            </button>
+          </div>
+        }
+      </section>
+    </div>

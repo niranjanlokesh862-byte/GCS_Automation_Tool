@@ -1,0 +1,69 @@
+<div class="approvals-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Module 11 • Human Approval &amp; Notification Engine</p>
+            <h2>Approvals Inbox &amp; Decision History</h2>
+          </div>
+          <button type="button" class="btn-secondary" (click)="refresh()">Refresh</button>
+        </div>
+
+        @if (message()) {
+          <p class="msg" [class.error]="isError()">{{ message() }}</p>
+        }
+
+        <h3>Pending Checkpoints ({{ pending().length }})</h3>
+        @if (pending().length === 0) {
+          <p class="muted">No pending approvals. Workflows never auto-approve on timeout.</p>
+        } @else {
+          <div class="cards-list">
+            @for (ap of pending(); track ap.id) {
+              <article class="approval-card">
+                <div class="card-top">
+                  <strong>{{ ap.promptTitle }}</strong>
+                  <app-status-badge [label]="ap.approvalType" tone="warning" />
+                </div>
+                <p>{{ ap.promptMessage }}</p>
+                <small class="muted">Record: {{ ap.relatedStudioRecord || '-' }} • Requested by {{ ap.requestedBy }}</small>
+                <div class="decision-row">
+                  <input type="text" [(ngModel)]="remarks[ap.id]" placeholder="Employee remarks" />
+                  <button type="button" class="btn-primary" (click)="decide(ap.id, 'Approved')">Approve</button>
+                  <button type="button" class="btn-secondary" (click)="decide(ap.id, 'Paused')">Pause</button>
+                  <button type="button" class="btn-danger" (click)="decide(ap.id, 'Declined')">Decline</button>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+
+      <section class="panel">
+        <h3>Audit Decision History</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Prompt</th>
+                <th>Decision</th>
+                <th>Decided By</th>
+                <th>Remarks</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (h of history(); track h.id) {
+                <tr>
+                  <td>{{ h.approvalType }}</td>
+                  <td>{{ h.promptTitle }}</td>
+                  <td><app-status-badge [label]="h.decision" [tone]="tone(h.decision)" /></td>
+                  <td>{{ h.decidedBy || '-' }}</td>
+                  <td>{{ h.employeeRemarks || '-' }}</td>
+                  <td>{{ h.decidedAtUtc || h.requestedAtUtc }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>

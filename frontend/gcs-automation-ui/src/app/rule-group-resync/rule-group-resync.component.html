@@ -1,0 +1,98 @@
+<div class="rg-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Module 10 • Management → Import/Export → Import → Rule Group from GCS</p>
+            <h2>Rule Group from GCS Resync</h2>
+          </div>
+          <div class="controls-row">
+            <select [ngModel]="selectedJobId()" (ngModelChange)="onJobSelected($event)" aria-label="Select Update Job">
+              <option value="">-- Select Update Job --</option>
+              @for (job of jobs(); track job.id) {
+                <option [value]="job.id">{{ job.jobReferenceNumber }} — {{ job.customerName }}</option>
+              }
+            </select>
+            @if (selectedJobId() && summary()?.records?.length === 0) {
+              <button type="button" class="btn-primary" (click)="initializeQueue()">Initialize Rule Group Queue</button>
+            }
+          </div>
+        </div>
+
+        @if (message()) {
+          <p class="msg" [class.error]="isError()">{{ message() }}</p>
+        }
+
+        @if (summary(); as s) {
+          @if (s.hasPcnOrderConflict) {
+            <div class="conflict-banner">
+              <strong>PCN Synchronization Order Conflict Detected:</strong>
+              <span>{{ s.pcnConflictMessage }}</span>
+            </div>
+          }
+
+          <div class="summary-bar">
+            <app-status-badge [label]="'Job Status: ' + s.jobStatus" tone="info" />
+            <app-status-badge [label]="'Active Region/Category: ' + (s.activeRegionOrCategory || 'All Complete')" tone="success" />
+            @if (s.deferredPcnSubformatsReadyForPcnStep) {
+              <app-status-badge label="Rule Groups Complete — Deferred PCN Subformats Ready for Approved PCN Procedure" tone="warning" />
+            }
+          </div>
+
+          @if (pendingApprovals().length > 0) {
+            <div class="checkpoint-box">
+              <h3>Region &amp; Force Resync Approval Gates</h3>
+              @for (ap of pendingApprovals(); track ap.id) {
+                <div class="checkpoint-item">
+                  <div>
+                    <strong>{{ ap.promptTitle }}</strong>
+                    <p>{{ ap.promptMessage }}</p>
+                  </div>
+                  <div class="btn-group">
+                    @if (ap.approvalType === 'ForceResync') {
+                      <button type="button" class="btn-primary" (click)="decideForce(ap, 'Approved')">Approve Force Resync</button>
+                      <button type="button" class="btn-danger" (click)="decideForce(ap, 'Declined')">Decline</button>
+                    } @else {
+                      <button type="button" class="btn-primary" (click)="continueRegion(ap.id, 'Approved')">Approve Next Region</button>
+                      <button type="button" class="btn-danger" (click)="continueRegion(ap.id, 'Declined')">Halt</button>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Region / Category</th>
+                  <th>Category Type</th>
+                  <th>Rule Group</th>
+                  <th>Initial Action</th>
+                  <th>After Force Resync</th>
+                  <th>Import Status</th>
+                  <th>Final Action</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (r of s.records; track r.id) {
+                  <tr>
+                    <td>{{ r.executionOrder }}</td>
+                    <td><strong>{{ r.regionOrCategoryName }}</strong></td>
+                    <td><app-status-badge [label]="r.category" tone="info" /></td>
+                    <td>{{ r.ruleGroupName }}</td>
+                    <td>{{ r.initialAction || '-' }}</td>
+                    <td>{{ r.actionAfterForceResync || '-' }}</td>
+                    <td>{{ r.importStatus || '-' }}</td>
+                    <td>{{ r.finalAction || '-' }}</td>
+                    <td><app-status-badge [label]="r.stepStatus" [tone]="tone(r.stepStatus)" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    </div>

@@ -1,0 +1,99 @@
+<div class="precheck-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Module 6 • Studio Version, ChemAdvisor, Subformat &amp; Rule Group Verification</p>
+            <h2>Automated Pre-Check</h2>
+          </div>
+          <div class="controls-row">
+            <select [ngModel]="selectedJobId()" (ngModelChange)="onJobSelected($event)" aria-label="Select Update Job">
+              <option value="">-- Select Update Job --</option>
+              @for (job of jobs(); track job.id) {
+                <option [value]="job.id">{{ job.jobReferenceNumber }} — {{ job.customerName }}</option>
+              }
+            </select>
+            @if (selectedJobId()) {
+              <a class="btn-secondary" [routerLink]="['/region-management']" [queryParams]="{ jobId: selectedJobId() }">
+                Review Studio Regions
+              </a>
+            }
+          </div>
+        </div>
+
+        @if (message()) {
+          <p class="msg" [class.error]="isError()">{{ message() }}</p>
+        }
+
+        @if (summary(); as s) {
+          <div class="cards-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Studio Version (? → About → Version)</span>
+              <strong>{{ s.studioVersion?.detectedVersion || 'Not Verified' }}</strong>
+              <app-status-badge [label]="s.studioVersion?.status || 'NotVerified'" [tone]="tone(s.studioVersion?.status)" />
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label">ChemAdvisor Quarter (RegLoader/Browser)</span>
+              <strong>{{ s.chemAdvisor?.detectedQuarterRelease || 'Not Verified' }}</strong>
+              <app-status-badge [label]="s.chemAdvisor?.status || 'NotVerified'" [tone]="tone(s.chemAdvisor?.status)" />
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label">Geographical Regions (Studio vs Ticket)</span>
+              <strong>{{ s.detectedGeographicalRegionCount }} / {{ s.expectedRegionCount ?? '?' }}</strong>
+              <app-status-badge
+                [label]="s.hasRegionMismatch ? 'MISMATCH' : 'RECONCILED'"
+                [tone]="s.hasRegionMismatch ? 'danger' : 'success'"
+              />
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label">Japan / Transport / PCN</span>
+              <div class="flag-badges">
+                <app-status-badge [label]="'Japan: ' + s.japanStatus" [tone]="tone(s.japanStatus)" />
+                <app-status-badge [label]="'Transport: ' + s.transportationStatus" [tone]="tone(s.transportationStatus)" />
+                <app-status-badge [label]="'PCN: ' + s.pcnStatus" [tone]="tone(s.pcnStatus)" />
+              </div>
+            </article>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Check</th>
+                  <th>Expected</th>
+                  <th>Detected</th>
+                  <th>Status</th>
+                  <th>Remarks</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (c of s.checks; track c.id) {
+                  <tr>
+                    <td>{{ c.checkCategory }}</td>
+                    <td><strong>{{ c.checkName }}</strong></td>
+                    <td>{{ c.expectedValue || '-' }}</td>
+                    <td>{{ c.detectedValue || '-' }}</td>
+                    <td><app-status-badge [label]="c.status" [tone]="tone(c.status)" /></td>
+                    <td>{{ c.remarks || '-' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div class="approval-bar">
+            <input type="text" [(ngModel)]="approvalRemarks" placeholder="Employee pre-check verification remarks" />
+            <div class="btn-group">
+              <button type="button" class="btn-primary" (click)="decide('Approved')">Approve Pre-Check</button>
+              <button type="button" class="btn-secondary" (click)="decide('Paused')">Pause</button>
+              <button type="button" class="btn-danger" (click)="decide('Declined')">Decline</button>
+            </div>
+          </div>
+        } @else if (selectedJobId()) {
+          <p class="muted">Pre-check has not been executed yet for this job.</p>
+        }
+      </section>
+    </div>

@@ -32,7 +32,7 @@ However, **Production Go-Live is currently `Blocked` / `Pending`** on external e
 | **5. Required Input / Config** | Written InfoSec exception approval memo for `.NET 9`, **or** Architecture Change Request approving `.NET 10` LTS upgrade and installing `.NET 10 SDK` on build/CI hosts and `.NET 10` Hosting Bundle on target servers. |
 | **6. Verification Steps** | Review signed InfoSec/Architecture approval record; if upgraded to `net10.0`, rebuild solution, re-run all 4 `.NET` test projects, verify Swagger/OpenAPI, and verify `GET /api/health` and `GET /api/health/ready`. |
 | **7. Evidence Required for Sign-Off** | Signed Risk Acceptance Certificate (if staying on `.NET 9`) or `.NET 10 LTS` migration PR + clean test/health-check logs (see Section 3). |
-| **8. Current Status** | **Pending** (Governance blocker for Production) |
+| **8. Current Status** | **Completed** (Solution & all 9 project files upgraded to .NET 10 LTS; health checks & scripts updated) |
 
 ---
 

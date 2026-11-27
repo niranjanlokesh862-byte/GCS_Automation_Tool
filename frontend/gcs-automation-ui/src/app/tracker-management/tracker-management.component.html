@@ -1,0 +1,127 @@
+<div class="tracker-layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Module 3 • Dynamic Excel Discovery &amp; Site Preview</p>
+            <h2>Excel Tracker Workbook Viewer</h2>
+          </div>
+          <div class="controls-row">
+            <select [value]="selectedJobId()" (change)="onJobChanged($event)" aria-label="Select Update Job">
+              <option value="">-- Select Update Job --</option>
+              @for (job of jobs(); track job.id) {
+                <option [value]="job.id">{{ job.jobReferenceNumber }} — {{ job.customerName }}</option>
+              }
+            </select>
+            @if (selectedJobId()) {
+              <label class="upload-btn">
+                Upload / Replace Tracker (.xlsx)
+                <input type="file" accept=".xlsx" hidden (change)="onTrackerUpload($event)" />
+              </label>
+            }
+          </div>
+        </div>
+
+        @if (statusMessage()) {
+          <p class="status-msg" [class.error]="isError()">{{ statusMessage() }}</p>
+        }
+
+        @if (overview()?.tracker; as tracker) {
+          <div class="tracker-meta-bar">
+            <div>
+              <strong>{{ tracker.fileName }}</strong>
+              <span class="meta-detail"> • SHA-256: {{ tracker.sha256Hash.slice(0, 14) }}... • {{ tracker.scanStatus }}</span>
+            </div>
+            <div class="download-actions">
+              <a class="btn-secondary" [href]="downloadUrl(true)" target="_blank" rel="noopener">Download Original</a>
+              <a class="btn-secondary" [href]="downloadUrl(false)" target="_blank" rel="noopener">Download Working Copy</a>
+            </div>
+          </div>
+
+          @if (overview()?.trackerSchema; as schema) {
+            <div class="sheet-tabs" role="tablist" aria-label="Discovered Excel Worksheets">
+              @for (ws of schema.worksheets; track ws.name) {
+                <button
+                  type="button"
+                  role="tab"
+                  class="sheet-tab"
+                  [class.active-tab]="activeWorksheetName() === ws.name"
+                  (click)="loadWorksheetPreview(ws.name)"
+                >
+                  <span>{{ ws.name }}</span>
+                  @if (ws.visibility !== 'Visible') {
+                    <app-status-badge [label]="ws.visibility" tone="warning" />
+                  }
+                  <small>({{ ws.usedRows }}×{{ ws.usedColumns }}, {{ ws.formulaCount }} fx)</small>
+                </button>
+              }
+            </div>
+          }
+        } @else if (selectedJobId()) {
+          <p class="muted">No Excel tracker uploaded for this job yet. Use the "Upload / Replace Tracker (.xlsx)" button above.</p>
+        }
+      </section>
+
+      @if (preview(); as sheet) {
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Worksheet Inspection • {{ sheet.visibility }}</p>
+              <h3>{{ sheet.worksheetName }}</h3>
+            </div>
+            <div class="sheet-stats">
+              <app-status-badge [label]="sheet.totalRows + ' rows × ' + sheet.totalColumns + ' cols'" tone="info" />
+              @if (sheet.isTruncated) {
+                <app-status-badge label="Preview capped at 100 rows / 35 cols" tone="warning" />
+              }
+            </div>
+          </div>
+
+          @if (sheet.dataValidations.length > 0) {
+            <div class="validations-box">
+              <strong>Data Validation / Dropdown Rules ({{ sheet.dataValidations.length }}):</strong>
+              <ul>
+                @for (dv of sheet.dataValidations; track dv.rangeAddress + dv.validationType) {
+                  <li>
+                    <code>{{ dv.rangeAddress }}</code> — {{ dv.validationType }}
+                    @if (dv.formulaOrValues) {
+                      <span>: <code>{{ dv.formulaOrValues }}</code></span>
+                    }
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
+          <div class="excel-grid-wrap">
+            <table class="excel-grid">
+              <thead>
+                <tr>
+                  <th class="row-num-col">#</th>
+                  @for (cell of sheet.rows[0]?.cells ?? []; track cell.columnLetter) {
+                    <th>{{ cell.columnLetter }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of sheet.rows; track row.rowNumber) {
+                  <tr>
+                    <th class="row-num-col">{{ row.rowNumber }}</th>
+                    @for (cell of row.cells; track cell.cellAddress) {
+                      <td
+                        [class.formula-cell]="cell.hasFormula"
+                        [title]="cell.hasFormula ? 'Formula: ' + cell.formulaText : cell.cellAddress"
+                      >
+                        <span>{{ cell.displayValue }}</span>
+                        @if (cell.hasFormula) {
+                          <sup class="fx-tag">fx</sup>
+                        }
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+    </div>

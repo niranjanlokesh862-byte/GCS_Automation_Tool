@@ -1,7 +1,7 @@
 # Enterprise Project Structure & Implementation Plan — GCS Automation Tool
 
 > **Document Status:** Phase 0 Deliverable (Ready for Review before Phase 1 Execution)  
-> **Technology Stack:** Angular 21 (TypeScript) | .NET 9 ASP.NET Core Web API (C#) | EF Core 9 + SQL Server | Playwright for .NET | SignalR | Swagger/OpenAPI
+> **Technology Stack:** Angular 21 (TypeScript) | .NET 10 LTS ASP.NET Core Web API (C#) | EF Core 9 / 10 + SQL Server | Playwright for .NET | SignalR | Swagger/OpenAPI
 
 ---
 

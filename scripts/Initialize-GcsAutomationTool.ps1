@@ -151,13 +151,13 @@ Write-Log "=== GCS Automation Tool Initialization Started ===" "INFO"
 Write-Log "SolutionRoot: $SolutionRoot | DryRun: $DryRun" "INFO"
 
 try {
-    # 1. Check .NET 9 SDK
+    # 1. Check .NET SDK (LTS .NET 10 or .NET 9+)
     $dotnetSdks = & dotnet --list-sdks 2>$null
-    if ($LASTEXITCODE -ne 0 -or -not ($dotnetSdks | Where-Object { $_ -match "^9\." })) {
-        throw ".NET 9 SDK (9.x) is required but was not detected in 'dotnet --list-sdks'."
+    if ($LASTEXITCODE -ne 0 -or -not ($dotnetSdks | Where-Object { $_ -match "^(10|9)\." })) {
+        throw ".NET 10 LTS SDK (or .NET 9 SDK) is required but was not detected in 'dotnet --list-sdks'."
     }
-    $dotnet9Version = ($dotnetSdks | Where-Object { $_ -match "^9\." } | Select-Object -First 1)
-    Write-Log "Verified .NET 9 SDK: $dotnet9Version" "SUCCESS"
+    $dotnetVersion = ($dotnetSdks | Where-Object { $_ -match "^(10|9)\." } | Select-Object -First 1)
+    Write-Log "Verified .NET SDK: $dotnetVersion" "SUCCESS"
 
     # 2. Check Node.js and npm
     $nodeVersion = (& node -v 2>$null).Trim()
@@ -229,7 +229,7 @@ try {
         $projDir = Join-Path $backendRoot $proj.Name
         $csproj = Join-Path $projDir "$($proj.Name).csproj"
         if (-not (Test-Path $csproj)) {
-            $args = @("new", $proj.Template, "--name", $proj.Name, "--output", $projDir, "--framework", "net9.0")
+            $args = @("new", $proj.Template, "--name", $proj.Name, "--output", $projDir, "--framework", "net10.0")
             if ($proj.Template -eq "webapi") {
                 $args += "--use-controllers"
             }
@@ -254,7 +254,7 @@ try {
         $projDir = Join-Path $testsRoot $testProj
         $csproj = Join-Path $projDir "$testProj.csproj"
         if (-not (Test-Path $csproj)) {
-            Invoke-CheckedCommand -Description "Create test project $testProj" -Executable "dotnet" -Arguments @("new", "xunit", "--name", $testProj, "--output", $projDir, "--framework", "net9.0")
+            Invoke-CheckedCommand -Description "Create test project $testProj" -Executable "dotnet" -Arguments @("new", "xunit", "--name", $testProj, "--output", $projDir, "--framework", "net10.0")
         } else {
             Write-Log "Test project already exists (preserved): $csproj" "INFO"
         }
@@ -385,12 +385,12 @@ try {
     $dbConfigTemplate = @'
 {
   "ConnectionStrings": {
-    "GcsAutomationDb": "Server=<COMPANY_SQL_SERVER>;Database=<GCS_AUTOMATION_DB>;Trusted_Connection=True;Encrypt=True;TrustServerCertificate=False;"
+    "GcsAutomationDb": ""
   },
   "Authentication": {
-    "Provider": "<COMPANY_APPROVED_IDP>",
-    "Authority": "<COMPANY_IDP_AUTHORITY_URL>",
-    "Audience": "<COMPANY_API_AUDIENCE>"
+    "Provider": "Oidc",
+    "Authority": "",
+    "Audience": ""
   },
   "StudioSecurity": {
     "AllowedHostPatterns": [],
@@ -398,9 +398,10 @@ try {
     "RejectUnlistedDestinations": true
   },
   "Storage": {
-    "ImmutableUploadsRoot": "<COMPANY_SECURE_UPLOADS_PATH>",
-    "EvidenceArtifactsRoot": "<COMPANY_SECURE_EVIDENCE_PATH>",
-    "MalwareScannerEndpoint": "<COMPANY_MALWARE_SCANNER_ENDPOINT>"
+    "ImmutableUploadsRoot": "",
+    "EvidenceArtifactsRoot": "",
+    "MalwareScannerEndpoint": "",
+    "RequireMalwareScanner": true
   },
   "WorkflowPolicy": {
     "RequireExplicitJapanApproval": true,
@@ -426,7 +427,7 @@ try {
     # -----------------------------------------------------------------------
     # Step 16: Build Solution & Frontend
     # -----------------------------------------------------------------------
-    Invoke-CheckedCommand -Description "Build .NET 9 solution" -Executable "dotnet" -Arguments @("build", $slnPath, "--no-restore", "--configuration", "Release")
+    Invoke-CheckedCommand -Description "Build .NET 10 LTS solution" -Executable "dotnet" -Arguments @("build", $slnPath, "--no-restore", "--configuration", "Release")
     Invoke-CheckedCommand -Description "Build Angular 21 frontend" -Executable "npm" -Arguments @("run", "build") -WorkingDirectory $angularAppDir
 
     # -----------------------------------------------------------------------
